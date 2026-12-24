@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ONYX REIGN &middot; Rule the board. Own the night.</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="at-home">
+    <div id="intro" role="status" aria-label="Loading Onyx Reign">
+      <div class="reveal"><div></div><div></div></div>
+    </div>
+    <section id="home" aria-label="Onyx Reign home" inert>
+      <canvas id="homeScene" aria-hidden="true"></canvas>
+      <div class="home-layout">
+        <img class="home-logo" src="OnyxReign-Logo.png" alt="Onyx Reign. Rule the board. Own the night." />
+        <div class="modes">
+          <h1>Start a game</h1>
+          <button id="single">Single Player</button>
+          <button id="local" title="Two players on this device">Multi-player</button>
+          <button id="online" disabled>Online Match <small>Coming soon</small></button>
+          <button id="resume" hidden>Resume game</button>
+        </div>
+        <blockquote>“A wise king does not rush into battle. Control the center, and the battlefield becomes yours.”</blockquote>
+      </div>
+    </section>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 50 44" fill="currentColor" aria-hidden="true">
+          <path d="M3 10 16 21 25 3 34 21 47 10 41 33 9 33ZM10 36H40L39 40H11Z" />
+          <path fill="#14171d" d="M25 16 29 23 25 29 21 23Z" />
+        </svg>
+        <div>
+          ONYX REIGN
+          <small id="status" role="status"></small>
+          <small>Rule the board. Own the night.</small>
+        </div>
+      </div>
+      <nav>
+        <button id="matchHome" class="match" aria-label="Back to Home" title="Back to Home">
+          <svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z" /></svg>
+          <span>Back to Home</span>
+        </button>
+        <button id="historyButton" class="match" popovertarget="history">Moves</button>
+        <button id="newGame" class="match">New game</button>
+        <button id="sound" title="Toggle sound" aria-label="Sound" aria-pressed="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14" />
+            <path id="slash" d="M3 3l18 18" />
+          </svg>
+        </button>
+        <button id="flip" title="Flip board" aria-label="Flip board">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6" />
+          </svg>
+        </button>
+        <button id="expand" title="Fullscreen" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="stage">
+        <canvas
+          width="2120"
+          height="1640"
+          aria-label="3D chessboard. Left-drag beside the board or on an empty square to rotate or tilt. Drag a piece to a legal square or select a piece and its destination."
+        ></canvas>
+      </section>
+      <aside id="setup">
+        <p class="eyebrow">VS COMPUTER</p>
+        <h1>New game</h1>
+        <form id="preferences">
+          <fieldset>
+            <legend>Play as</legend>
+            <label>
+              <input name="side" type="radio" value="1" checked />
+              <span>
+                <img id="ivory" alt="" />
+                White
+              </span>
+            </label>
+            <label>
+              <input name="side" type="radio" value="-1" />
+              <span>
+                <img id="onyx" alt="" />
+                Black
+              </span>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Difficulty</legend>
+            <label>
+              <input name="level" type="radio" value="0" />
+              <span>Easy</span>
+            </label>
+            <label>
+              <input name="level" type="radio" value="1" checked />
+              <span>Medium</span>
+            </label>
+            <label>
+              <input name="level" type="radio" value="2" />
+              <span>Hard</span>
+            </label>
+          </fieldset>
+          <button class="primary">
+            Start game
+            <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+          </button>
+          <button id="resumeSetup" type="button" hidden>Resume game</button>
+          <button id="backHome" type="button">Back to home</button>
+        </form>
+      </aside>
+      <div class="captures" id="enemyLost" role="group" aria-label="Captured enemy pieces"></div>
+      <div class="captures" id="playerLost" role="group" aria-label="Your lost pieces"></div>
+      <div id="kingPortrait" aria-hidden="true">
+        <img src="king-planning.png" alt="" />
+        <img src="king-attack.png" alt="" />
+        <img src="king-capture.png" alt="" />
+        <img src="king-loss.png" alt="" />
+      </div>
+      <section id="resultBanner" hidden aria-labelledby="outcome">
+        <div role="status" aria-atomic="true">
+          <h2 id="outcome"></h2>
+          <div id="reason"></div>
+          <div class="lesson">
+            <p class="eyebrow">GAME TIP</p>
+            <p id="gameTip"></p>
+          </div>
+        </div>
+        <button id="playAgain" class="primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" /></svg>
+          Play again
+        </button>
+        <button id="dismissResult" aria-label="Dismiss result" title="View board">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </section>
+    </main>
+    <section popover id="history">
+      <h2>Move history</h2>
+      <div id="moves"></div>
+    </section>
+    <dialog id="promotion">
+      <h1>Promote pawn</h1>
+      <div></div>
+    </dialog>
+    <!-- Classic scripts keep the game playable from a local file without a server. -->
+    <script src="chess.js"></script>
+    <script src="computer.js"></script>
+    <script src="pieces.js"></script>
+    <script src="board.js"></script>
+    <script src="tips.js"></script>
+    <script src="game.js"></script>
+    <script src="input.js"></script>
+    <script src="home-scene.js"></script>
+  </body>
+</html>
