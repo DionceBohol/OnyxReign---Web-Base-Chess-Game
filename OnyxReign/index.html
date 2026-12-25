@@ -22,6 +22,10 @@
           <button id="resume" hidden>Resume game</button>
         </div>
         <blockquote>“A wise king does not rush into battle. Control the center, and the battlefield becomes yours.”</blockquote>
+        <a class="credit" href="https://github.com/DionceBohol" target="_blank" rel="noopener noreferrer" aria-label="Crafted by Dionce Bohol III • GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          Crafted by Dionce Bohol III
+        </a>
       </div>
     </section>
     <header>
@@ -35,6 +39,11 @@
           <small id="status" role="status"></small>
           <small>Rule the board. Own the night.</small>
         </div>
+      </div>
+      <div id="score" class="match" role="status" aria-label="Match wins and draws">
+        <span id="leftSide"></span><b id="leftWins"></b>
+        <span id="drawCount"></span>
+        <b id="rightWins"></b><span id="rightSide"></span>
       </div>
       <nav>
         <button id="matchHome" class="match" aria-label="Back to Home" title="Back to Home">
@@ -124,10 +133,13 @@
           <h2 id="outcome"></h2>
           <div id="reason"></div>
           <div class="lesson">
-            <p class="eyebrow">GAME TIP</p>
+            <p class="eyebrow" id="lessonTitle">GAME TIP</p>
+            <img id="mentor" src="king-planning.png" alt="" hidden />
             <p id="gameTip"></p>
+            <p id="memoryNote" hidden></p>
           </div>
         </div>
+        <button id="reviewLoss" hidden>Replay critical position</button>
         <button id="playAgain" class="primary" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" /></svg>
           Play again
@@ -136,7 +148,17 @@
           <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
       </section>
+      <button id="showResult" hidden>View result</button>
     </main>
+    <section id="reviewPanel" hidden aria-label="Critical position replay">
+      <div aria-live="polite"><strong id="reviewTitle"></strong><p id="reviewText"></p></div>
+      <div class="reviewActions">
+        <button id="previousStep">Previous</button>
+        <button id="nextStep">Next</button>
+        <button id="practice" class="primary">Try again</button>
+        <button id="exitReview">Result</button>
+      </div>
+    </section>
     <section popover id="history">
       <h2>Move history</h2>
       <div id="moves"></div>
@@ -151,7 +173,9 @@
     <script src="pieces.js"></script>
     <script src="board.js"></script>
     <script src="tips.js"></script>
+    <script src="review.js"></script>
     <script src="game.js"></script>
+    <script src="match.js"></script>
     <script src="input.js"></script>
     <script src="home-scene.js"></script>
   </body>

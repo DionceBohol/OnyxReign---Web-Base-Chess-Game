@@ -56,7 +56,17 @@ The result banner explains the outcome and offers a position-specific tip. Close
 
 **Try the pattern above.** Start a local match and play **1. f3 e5 2. g4 Qh4#**. This is Fool's Mate. Moving the f-pawn opens the diagonal toward White's king, and advancing the g-pawn leaves White unable to block the queen's check. Try **2. e4** instead and see how **g3** can now block a check from h4.
 
-After a single-player loss, the game checks whether a different last move could have prevented immediate checkmate. A suggested defense survives the opponent's next move. It may still leave a difficult position.
+### The King’s review
+
+After a single-player defeat, the King checks whether another move could have prevented immediate mate. If every choice allowed mate, he looks for an earlier costly exchange. This short tactical review cannot guarantee the best move or a winning position.
+
+Select **Replay critical position**. Amber marks the original move and green marks a suggested destination when a defense is available. Step through the original game or select **Try again** to test one move. **Show defense** demonstrates the suggestion. **Result** restores the final board without changing the score.
+
+### Scores and memory
+
+The header tracks wins and draws separately for **You vs AI** and **White vs Black**. The browser stores these totals and counts of recurring tactical patterns locally. Reloading clears the active game but keeps the totals when storage is available. Scores are shared by people using the same browser profile on this site. Clearing site data resets them.
+
+A horn fanfare celebrates victories in either mode. A descending bell marks a single-player defeat. The speaker button mutes both sounds.
 
 ## Development
 
@@ -85,7 +95,8 @@ One ply is one move by one side. These are search budgets. The actual response t
 | [board.js](OnyxReign/board.js) and [pieces.js](OnyxReign/pieces.js) | Board projection, piece geometry, lighting, and rendering |
 | [input.js](OnyxReign/input.js) | Pointer gestures, selection, dragging, and promotion choices |
 | [game.js](OnyxReign/game.js) | Match state, navigation, computer turns, audio, and king reactions |
-| [tips.js](OnyxReign/tips.js) | Post-game advice and checks for defenses against mate in one |
+| [tips.js](OnyxReign/tips.js) | Win and draw tips |
+| [review.js](OnyxReign/review.js) and [match.js](OnyxReign/match.js) | Tactical review, replay practice, scorekeeping, memory, and endgame audio |
 | [chess.test.js](OnyxReign/chess.test.js) | Automated chess rules tests |
 | [voice-source/](OnyxReign/voice-source/) | Recorded king voice lines |
 | Game folder PNG files | Branding, background images, and king portraits |
@@ -96,10 +107,10 @@ One ply is one move by one side. These are search budgets. The actual response t
 With a recent version of Node.js installed, run this command from the OnyxReign game folder.
 
 ```sh
-node --test chess.test.js
+node --test chess.test.js review.test.js
 ```
 
-The eight tests cover castling, castling through check, en passant, checkmate, threefold repetition, promotion, stalemate, and opening move generation. The opening test counts **197,281** legal move sequences at a depth of four plies.
+Two review tests verify suggested defenses for White and Black. The eight rules tests cover castling, castling through check, en passant, checkmate, threefold repetition, promotion, stalemate, and opening move generation. The opening test counts **197,281** legal move sequences at a depth of four plies.
 
 For a quick browser check, play a move against the computer, return home, and resume the match. Then start a local game and verify that the board flips after each turn. Use the Fool's Mate sequence above to check the result banner and replay button.
 

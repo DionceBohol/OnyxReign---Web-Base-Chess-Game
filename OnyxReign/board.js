@@ -186,6 +186,8 @@ function drawFrame() {
 function drawSquares() {
   const last = historyStack.at(-1)?.move,
     check = Chess.check(state)
+  const critical = replay && !replay.trying && replay.index === lesson.i &&
+    historyStack.length === lesson.i && replay.history[lesson.i].move
   const targets = moves.filter((m) => m.from === selected)
   const tiles = [false, true].map((dark) => {
     const gradient = ctx.createLinearGradient(40, 240, 1020, 590)
@@ -201,6 +203,11 @@ function drawSquares() {
     rect(x - 0.501, z - 0.501, 1.004, tiles[(i + (i >> 3)) % 2])
     let tint = ''
     if (last && (last.from === i || last.to === i)) tint = '#648dff94'
+    if (critical) {
+      tint = ''
+      if (critical.from === i || critical.to === i) tint = '#ec9955bb'
+      if (lesson.defense?.to === i) tint = '#42d5b1bf'
+    }
     if (i === hover && canPlay()) tint = '#ffffff35'
     if (i === hover && press?.moved && targets.some((m) => m.to === i)) tint = '#50dfffad'
     if (i === selected) tint = '#749bffe0'

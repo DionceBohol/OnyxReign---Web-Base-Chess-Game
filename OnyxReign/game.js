@@ -9,7 +9,8 @@ let lastPlayerPosition
 let timer, worker
 let localGame = false
 let switching = false
-const canPlay = () => playing && !switching && !end && (localGame || state.turn === human)
+let replay = null, lesson = null
+const canPlay = () => playing && !switching && (replay ? replay.trying : !end && (localGame || state.turn === human))
 
 // View and gesture changes do not affect the chess position until commit() runs.
 let flip = false,
@@ -61,6 +62,8 @@ function update() {
   }
   selected = hover = -1
   end = Chess.result(state, moves, keys)
+  renderScore()
+  $('showResult').hidden = true
   const turn = localGame ? (state.turn === 1 ? 'White to move' : 'Black to move') : ''
   $('status').textContent = end || [turn, Chess.check(state) && 'Check'].filter(Boolean).join(' · ')
   $('resultBanner').hidden = !playing || !end
@@ -70,7 +73,12 @@ function update() {
       ? (state.turn === 1 ? 'Black wins!' : 'White wins!')
       : state.turn === human ? 'You lost' : 'You won!'
     $('reason').textContent = localGame && !draw ? 'Checkmate' : end
-    $('gameTip').textContent = gameTip(state, localGame ? -state.turn : human, end, historyStack, lastPlayerPosition)
+    $('gameTip').textContent = lesson ? lesson.text + ' ' + lesson.focus :
+      gameTip(state, localGame ? -state.turn : human, end, historyStack, lastPlayerPosition)
+    $('lessonTitle').textContent = lesson ? "THE KING’S REVIEW" : 'GAME TIP'
+    $('reviewLoss').hidden = $('mentor').hidden = !lesson
+    $('memoryNote').hidden = !lesson || lesson.count < 2
+    $('memoryNote').textContent = lesson?.count > 1 ? 'I’ve seen this pattern in ' + lesson.count + ' of our losses. ' + lesson.reminder : ''
   }
   renderHistory()
   draw()
@@ -79,7 +87,9 @@ function update() {
 
 $('dismissResult').onclick = () => {
   $('resultBanner').hidden = true
+  $('showResult').hidden = false
 }
+$('showResult').onclick = () => update()
 
 $('playAgain').onclick = () => {
   prefs.side.value = human
@@ -174,6 +184,7 @@ function reactToMove(next, taken) {
 
 // Use one path for human and computer moves so notation and draw tracking stay in sync.
 function commit(move, pose) {
+  if (replay) return tryDefense(move, pose)
   const next = Chess.play(state, move),
     replies = Chess.legal(next)
   const label = Chess.notation(state, move, moves, next, replies)
@@ -181,10 +192,12 @@ function commit(move, pose) {
   if (!localGame) reactToMove(next, taken)
   if (taken !== '.') showCapture(taken)
   if (state.turn === human) lastPlayerPosition = state
-  historyStack.push({ move, label })
+  historyStack.push({ move, label, before: state, taken })
   state = next
   moves = replies
   keys.push(Chess.key(state, moves))
+  const result = Chess.result(state, moves, keys)
+  if (result) finishMatch(result)
   sound(taken !== '.')
   animation = { ...move, pose, start: performance.now() }
   update()
@@ -203,6 +216,8 @@ function handOver() {
 }
 
 function start() {
+  lesson = null
+  stopFinale()
   switching = false
   stopKingVoice()
   lastPlan = -Infinity
@@ -249,7 +264,10 @@ $('flip').onclick = () => {
 
 $('sound').onclick = () => {
   muted = !muted
-  if (muted) stopKingVoice()
+  if (muted) {
+    stopKingVoice()
+    stopFinale()
+  }
   $('sound').setAttribute('aria-pressed', String(!muted))
   sound(false)
 }
@@ -277,6 +295,8 @@ let hasMatch = false
 history.replaceState({ screen: 'home', depth: 0 }, '')
 
 function showScreen(screen, newMatch = false) {
+  if (replay) leaveReplay()
+  stopFinale()
   releasePress()
   if (switching) handOver()
   if ($('history').matches(':popover-open')) $('history').hidePopover()
