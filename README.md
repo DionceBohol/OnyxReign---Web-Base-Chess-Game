@@ -6,13 +6,7 @@ Onyx Reign is a browser-based chess game with a rotating 3D board, silver and on
 
 ![Onyx Reign home screen with game modes and a rotating chess scene](OnyxReign/docs/screenshots/home.jpg)
 
-[Quick start](#quick-start) · [Controls](#controls) · [Game review](#game-review) · [Development](#development) · [Deployment](#deployment)
-
-## Quick start
-
-Download and extract the project, then open [OnyxReign/index.html](OnyxReign/index.html) in a recent desktop browser. From GitHub, use **Code → Download ZIP** to get the whole project. Keep the files and folders together so the game can load its artwork, scripts, and audio.
-
-The opening animation lasts about four seconds. Click it to go straight to the menu. No account, package installation, or build step is required.
+[Controls](#controls) · [Game review](#game-review) · [Development](#development) · [Deployment](#deployment)
 
 | Mode | How to play |
 | --- | --- |
